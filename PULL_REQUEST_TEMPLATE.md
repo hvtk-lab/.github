@@ -1,5 +1,6 @@
 ## Summary
 <!-- 1-3 bullets describing what this slice changes -->
+<!-- Link Linear issue without auto-closing partial slices: Refs HVTK-XX (or Closes HVTK-XX on final slice) -->
 
 ## Verification
 <!-- Exact automated test commands run + observed result -->
