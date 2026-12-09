@@ -1,6 +1,6 @@
-# hvtk-lab — Organization Constitution
+# HVTK Lab — Organization Constitution
 
-*Honest "why" and boundary rules shared across all `hvtk-lab` repositories. Changes only via deliberate PR.*
+*Honest "why" and boundary rules shared across all HVTK Lab repositories. Changes only via deliberate PR.*
 
 ## 1. Core Purpose
 

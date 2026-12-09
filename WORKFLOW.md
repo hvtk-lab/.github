@@ -1,6 +1,6 @@
-# hvtk-lab — Organization Workflow (Idea → Merged `main`)
+# HVTK Lab — Organization Workflow (Idea → Merged `main`)
 
-*Shared Git, Issue, and PR rules across all `hvtk-lab` repositories.*
+*Shared Git, Issue, and PR rules across all HVTK Lab repositories.*
 
 ## 1. Issues & Branch Naming
 - Track work in **GitHub Issues** in the relevant repository (cross-repo issues for the Hero AI Suite live in `hero-ai-contract`).
