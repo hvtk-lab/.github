@@ -7,8 +7,8 @@
 - Skip creating an issue for tiny chores (typos, dependency bumps).
 - **Branch name**: `<type>/<issue>-<short-slug>` (e.g. `feat/12-session-sync`, `docs/governance`).
 - **Commit message**: Conventional Commit + optional `(#<issue>)`, with required trailers:
+  - `Signed-off-by:` via `git commit -s` (DCO sign-off)
   - `Assisted-by: <Model Name>` (when AI assisted)
-  - `Signed-off-by: Nero Nguyen <neronguyenvn@gmail.com>`
 
 ## 2. Pull Requests & `main` Protection
 - `main` is protected on every repo via GitHub Ruleset (`Main Protection`): no deletion, no force-push, PR required, **squash-merge only**, linear history.
