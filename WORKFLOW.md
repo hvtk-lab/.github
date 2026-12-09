@@ -17,7 +17,7 @@
 - Agents may commit on feature branches, and push only when explicitly asked. Agents never merge into `main`.
 
 ## 3. Design Records (Short ADRs)
-- Record durable product architectural decisions in `<product-root>/docs/adr/NNNN-<slug>.md` (≤ 40 lines: `Context` → `Decision` → `Trade-offs`).
+- Record durable product architectural decisions in `<product-root>/docs/engineering/adr/NNNN-<slug>.md` (≤ 40 lines: `Context` → `Decision` → `Outcomes`).
 - Skip ADRs for localized fixes, refactors, or routine maintenance.
 
 ## 4. Repo-Specific Instructions
