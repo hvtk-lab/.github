@@ -1,6 +1,6 @@
-# hvtk-lab — Organization Constitution
+# HVTK Lab — Organization Constitution
 
-*Honest "why" and boundary rules shared across all `hvtk-lab` repositories. Changes only via deliberate PR.*
+*Honest "why" and boundary rules shared across all HVTK Lab repositories. Changes only via deliberate PR.*
 
 ## 1. Core Purpose
 
@@ -14,5 +14,5 @@ Success means two things together:
 
 - **Free & Clean**: All mods are 100% free (no paywalls, no gated features). Never redistribute FreeWing game DLLs, 3D models, art, or raw game JSON files. Voluntary donations only.
 - **Thin Game Bridge, Rich Local Server**: Keep C# BepInEx plugins minimal (read state, forward events, apply commands, run sync-critical hooks). Keep heavy business logic, persistence, and rich UI outside the Unity process.
-- **Respect Player Hardware**: Never block the Unity main thread with network I/O, never corrupt save files, and keep background services lightweight (target `-Xmx128m` on 16 GB machines).
+- **Respect Player Hardware**: Never block the Unity main thread with network I/O, never corrupt save files, and keep background services lightweight with minimal memory footprint.
 - **Verify Before Shipping**: Every core engine invariant (save/load rewind, campaign isolation, hierarchy capability routing) must have deterministic automated tests before testing in-game.

@@ -1,4 +1,4 @@
-# hvtk-lab
+# HVTK Lab
 
 Fan-made tools, mods, and engineering experiments for ***Heroes' Vow: Three Kingdoms***.
 
@@ -16,5 +16,5 @@ Fan-made tools, mods, and engineering experiments for ***Heroes' Vow: Three King
 - [`tweaks`](https://github.com/hvtk-lab/tweaks) — Standalone pure-JSON balance tweaks (`GameValue`, `Ci_Building`, `HeroTitle`).
 
 ## Organization Governance
-- [Constitution](../CONSTITUTION.md) — Why `hvtk-lab` exists and non-negotiable boundary rules.
+- [Constitution](../CONSTITUTION.md) — Why HVTK Lab exists and non-negotiable boundary rules.
 - [Workflow](../WORKFLOW.md) — GitHub Issues, PR slicing, protected `main`, and verification rules.
