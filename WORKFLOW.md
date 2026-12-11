@@ -13,7 +13,7 @@
 ## 2. Pull Requests & `main` Protection
 - `main` is protected on every repo via GitHub Ruleset (`Main Protection`): no deletion, no force-push, PR required, **squash-merge only**, linear history.
 - **One PR = one reviewable slice** (~≤ 400 changed lines excluding generated files/fixtures).
-- Every PR fills the 4-line **Ownership Note** from the org PR template.
+- Every PR fills **What & Why**, **What Could Break?**, and **Verification** from the org PR template.
 - Agents may commit on feature branches, and push only when explicitly asked. Agents never merge into `main`.
 
 ## 3. Design Records (Short ADRs)

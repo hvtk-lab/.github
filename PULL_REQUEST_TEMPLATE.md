@@ -1,11 +1,9 @@
-## Summary
-<!-- 1-3 bullets describing what this slice changes -->
+## What & Why
+<!-- Link the Linear issue. Use Refs HVTK-XX for a partial change or Closes HVTK-XX for the final PR. -->
+<!-- Summarize the change and explain the main implementation decision. -->
+
+## What Could Break?
+<!-- Identify one realistic regression and where it would show up. -->
 
 ## Verification
-<!-- Exact automated test commands run + observed result -->
-
-## Ownership Note (4 lines)
-1. **What changed & why**:
-2. **Core trade-off / boundary touched**:
-3. **How I verified it directly**:
-4. **Open learning debt (if any)**:
+<!-- List the checks you ran and what you observed. Mention any relevant check still pending. -->
