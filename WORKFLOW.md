@@ -22,3 +22,6 @@
 
 ## 4. Repo-Specific Instructions
 - Every repository keeps its own `<repo>/AGENTS.md` describing that repo's stack, build/test commands, and module boundaries.
+
+## 5. Releases
+Follow the [release policy](VERSIONING.md) to choose a target version, check readiness and decide when to distribute a build.
