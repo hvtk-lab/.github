@@ -22,3 +22,6 @@
 
 ## 4. Repo-Specific Instructions
 - Every repository keeps its own `<repo>/AGENTS.md` describing that repo's stack, build/test commands, and module boundaries.
+
+## 5. Releases
+See [Versioning](VERSIONING.md) for version numbers, tags and release stages.
