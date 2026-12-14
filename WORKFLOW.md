@@ -27,4 +27,5 @@
 
 ## 5. Releases
 - See [Versioning](VERSIONING.md) for version numbers, tags and release stages.
-- **Steam Workshop Change Notes**: Keep player-facing changelogs concise (3–5 highlights wrapped in `[list]...[/list]`) with a link to the full GitHub Release notes.
+- **Pre-release policy**: For `hero-ai-server` and `hero-ai-contract`, tag `vX.Y.Z` directly as a GitHub **Pre-release** while testing and promote it to Latest Release once verified (no `-betaXX` suffix). Reserve `-betaXX` pre-release tags for `game-bridge` only (when iterating on private `[Beta]` Workshop builds).
+- **Steam Workshop Change Notes**: Use Steam BBCode (`[b]`, `[list]`, `[*]`) with real newlines (never literal `\n` in VDF), keeping player-facing changelogs concise (3–5 highlights) with a link to the full GitHub Release notes.
