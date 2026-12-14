@@ -13,6 +13,8 @@
 ## 2. Pull Requests & `main` Protection
 - `main` is protected on every repo via GitHub Ruleset (`Main Protection`): no deletion, no force-push, PR required, **squash-merge only**, linear history.
 - **One PR = one reviewable slice** (~≤ 400 changed lines excluding generated files/fixtures).
+- **PR title**: Write a clear, capitalized imperative sentence suitable for GitHub release notes — **no** conventional-commit prefix (`feat:`, `refactor:`, `build:`) and **no** ticket suffix (`(HVTK-XX)`).
+- **PR label (required when `.github/release.yml` is present)**: Apply exactly one release-note category label: `enhancement` (**New**), `change` (**Changed**), `bug` (**Fixed**), or `skip-changelog` (internal maintenance, CI, docs, version pins).
 - Every PR fills **What & Why**, **What Could Break?**, and **Verification** from the org PR template.
 - Agents may commit on feature branches, and push only when explicitly asked. Agents never merge into `main`.
 
@@ -24,4 +26,5 @@
 - Every repository keeps its own `<repo>/AGENTS.md` describing that repo's stack, build/test commands, and module boundaries.
 
 ## 5. Releases
-See [Versioning](VERSIONING.md) for version numbers, tags and release stages.
+- See [Versioning](VERSIONING.md) for version numbers, tags and release stages.
+- **Steam Workshop Change Notes**: Keep player-facing changelogs concise (3–5 highlights wrapped in `[list]...[/list]`) with a link to the full GitHub Release notes.
