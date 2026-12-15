@@ -1,0 +1,64 @@
+name: PR Lint
+
+on:
+  workflow_call:
+    inputs:
+      require_changelog_label:
+        description: Require exactly one release-note category label (enhancement, change, bug, skip-changelog).
+        required: false
+        type: boolean
+        default: true
+  pull_request:
+    types: [opened, edited, reopened, labeled, unlabeled, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  pr-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate PR title, labels, and template sections
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_LABELS: ${{ toJson(github.event.pull_request.labels.*.name) }}
+          REQUIRE_LABEL: ${{ inputs.require_changelog_label != false && github.event_name == 'workflow_call' }}
+        run: |
+          node -e '
+            const title = (process.env.PR_TITLE || "").trim();
+            const body = process.env.PR_BODY || "";
+            const labels = JSON.parse(process.env.PR_LABELS || "[]");
+            const requireLabel = process.env.REQUIRE_LABEL === "true";
+            const errors = [];
+
+            if (!/^[A-Z]/.test(title)) {
+              errors.push(`PR title must start with an uppercase letter: "${title}"`);
+            }
+            if (/^(feat|fix|chore|refactor|docs|build|ci|test|perf|style|revert)(\([^)]*\))?!?:/i.test(title)) {
+              errors.push(`PR title must not use a conventional-commit prefix: "${title}"`);
+            }
+            if (/(\(|\[)HVTK-\d+(\)|\])/i.test(title)) {
+              errors.push(`PR title must not include a ticket suffix (e.g. (HVTK-XX)): "${title}"`);
+            }
+
+            if (requireLabel) {
+              const allowed = ["enhancement", "change", "bug", "skip-changelog"];
+              const matched = labels.filter((l) => allowed.includes(l));
+              if (matched.length !== 1) {
+                errors.push(`PR must have exactly one changelog label (${allowed.join(", ")}); found: ${matched.length ? matched.join(", ") : "none"}`);
+              }
+            }
+
+            for (const heading of ["## What & Why", "## What Could Break?", "## Verification"]) {
+              if (!body.includes(heading)) {
+                errors.push(`PR body is missing required section: "${heading}"`);
+              }
+            }
+
+            if (errors.length > 0) {
+              for (const err of errors) console.error(`::error::${err}`);
+              process.exit(1);
+            }
+            console.log("PR lint passed.");
+          '
