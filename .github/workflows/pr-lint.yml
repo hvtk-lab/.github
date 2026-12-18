@@ -23,7 +23,7 @@ jobs:
           PR_TITLE: ${{ github.event.pull_request.title }}
           PR_BODY: ${{ github.event.pull_request.body }}
           PR_LABELS: ${{ toJson(github.event.pull_request.labels.*.name) }}
-          REQUIRE_LABEL: ${{ inputs.require_changelog_label != false && github.event_name == 'workflow_call' }}
+          REQUIRE_LABEL: ${{ inputs.require_changelog_label == true && github.repository != 'hvtk-lab/.github' }}
         run: |
           node -e '
             const title = (process.env.PR_TITLE || "").trim();
