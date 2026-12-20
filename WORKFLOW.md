@@ -11,7 +11,7 @@
   - `Assisted-by: <Model Name>` (when AI assisted)
 
 ## 2. Pull Requests & `main` Protection
-- `main` is protected on every repo via GitHub Ruleset (`Main Protection`): no deletion, no force-push, PR required, **squash-merge only**, linear history.
+- `main` is protected on every repo via GitHub Ruleset (`Main Protection`): no deletion, no force-push, PR required, **merge commit only**.
 - **One PR = one reviewable slice** (~≤ 400 changed lines excluding generated files/fixtures).
 - **PR title**: Write a clear, capitalized imperative sentence suitable for GitHub release notes — **no** conventional-commit prefix (`feat:`, `refactor:`, `build:`) and **no** ticket suffix (`(HVTK-XX)`).
 - **PR label (required when `.github/release.yml` is present)**: Apply exactly one release-note category label: `enhancement` (**New**), `change` (**Changed**), `bug` (**Fixed**), or `skip-changelog` (internal maintenance, CI, docs, version pins).
