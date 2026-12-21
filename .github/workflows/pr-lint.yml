@@ -35,6 +35,10 @@ jobs:
             if (!/^[A-Z]/.test(title)) {
               errors.push(`PR title must start with an uppercase letter: "${title}"`);
             }
+            const titleLetters = title.replace(/[^A-Za-z]/g, "");
+            if (titleLetters.length > 1 && titleLetters === titleLetters.toUpperCase()) {
+              errors.push(`PR title must not be all uppercase (use sentence case): "${title}"`);
+            }
             if (/^(feat|fix|chore|refactor|docs|build|ci|test|perf|style|revert)(\([^)]*\))?!?:/i.test(title)) {
               errors.push(`PR title must not use a conventional-commit prefix: "${title}"`);
             }
