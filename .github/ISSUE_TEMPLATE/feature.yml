@@ -1,0 +1,39 @@
+name: Feature
+description: New behavior or capability for a player or developer
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: why
+    attributes:
+      label: Problem and why now
+      description: What player/developer problem does this solve? Link any research or discussion.
+    validations:
+      required: true
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size class
+      description: Determines required design documentation (see DOCUMENTATION.md section 4 in hvtk-lab/.github).
+      options:
+        - Small feature (issue + acceptance criteria + PR)
+        - Large feature (issue + spec + technical design + PRs)
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Behavior first, implementation second. Split cross-repo work into per-repo PRs.
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: List observable checks. Flag architectural decisions, native integration, cross-repo work and changed requirements where applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: What could break?
+      description: Realistic regressions and where they would show up (save data, timeline, other repos).
