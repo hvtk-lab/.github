@@ -18,3 +18,6 @@ Fan-made tools, mods, and engineering experiments for ***Heroes' Vow: Three King
 ## Organization Governance
 - [Constitution](../CONSTITUTION.md) — Why HVTK Lab exists and non-negotiable boundary rules.
 - [Workflow](../WORKFLOW.md) — GitHub Issues, PR slicing, protected `main`, and verification rules.
+- [Documentation](../DOCUMENTATION.md) — Document ownership, types, and the lightweight specification workflow.
+- [Contributing](../CONTRIBUTING.md) — Onboarding: from first clone to first PR.
+- [Versioning](../VERSIONING.md) — Version numbers, compatibility, and release policy.

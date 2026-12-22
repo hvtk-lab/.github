@@ -1,0 +1,51 @@
+name: Bug
+description: Something behaves incorrectly, diverges from the native game, or crashes
+title: "fix: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: repo
+    attributes:
+      label: Affected repository
+      options:
+        - hero-ai-contract
+        - hero-ai-server
+        - hero-ai-dashboard
+        - game-bridge
+        - game-companion
+        - hvtk-lab/.github (org governance / CI)
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: Observed behavior, including what the game/server/player actually showed.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should happen instead, and which documented invariant or spec it comes from.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps
+      description: For native/game bugs include game build, save context, in-game date, heroes involved, and command/event IDs when known.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Logs, dumps, screenshots, worksheet rows. Mark anything not yet measured as unknown instead of guessing.
+  - type: textarea
+    id: regression
+    attributes:
+      label: Regression test plan
+      description: Automated test that fails before the fix, or the runtime verification steps (game-bridge/docs/native/relationship-verification.md) if it can only be proven in game.
+    validations:
+      required: true
