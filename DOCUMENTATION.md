@@ -41,7 +41,8 @@ Each type answers exactly one question:
 
 ## 3. Writing Conventions
 
-- **English** for all tracked documentation.
+- **English** for engineering and governance docs. Player guides and other
+  localized content use their target language.
 - Specs prefer Given/When/Then scenarios and edge cases over prose.
 - Research separates **Confirmed**, **Inferred**, and **Unknown**, and
   records the evidence source (game build, save, log, dump, PR) for
@@ -56,24 +57,23 @@ Each type answers exactly one question:
 
 ## 4. Lightweight Specification Workflow
 
-GitHub Issues carry proposed changes and checklists; we do not add a
-separate `changes/` directory or external spec framework.
-
-```text
-Idea → Issue → Research (if unknowns) → Spec / spec update (if behavior
-changes) → ADR + Technical Design (when needed) → Implementation PRs →
-Automated tests → Runtime verification → Update canonical spec → Release
-```
+Use the issue to propose behavior and track tasks. Verify the implementation
+against the acceptance criteria before release.
 
 | Work size | Required |
 |---|---|
 | Tiny chore | PR only (WORKFLOW §1) |
-| Bug fix | Issue + regression test + PR |
+| Bug fix | Issue + regression verification + PR |
 | Small feature | Issue with acceptance criteria + PR |
-| Large feature | Issue + Spec + Technical Design |
-| Architectural change | Above, plus ADR |
-| Native game integration | Above, plus research evidence and runtime verification |
+| Large feature | Issue + Spec + Technical Design + PRs |
 
-Canonical specs live in `hero-ai-contract/docs/specs/` and are updated in
-the same PR that changes the behavior, so the spec never describes an old
-system after merge.
+Apply each relevant condition independently of size.
+
+- **Durable architectural decision** — record a short ADR per WORKFLOW §3.
+- **Native game integration** — document research evidence and verify in
+  game. Record the build, save context, expected outcome and actual behavior
+  before and after the change. For persistent changes, check save and reload.
+- **Cross-repo work** — link all related PRs to the same issue.
+- **Changed requirements** — update the canonical spec with the implementation
+  when both live in the same repo. Otherwise, link a companion spec PR and
+  merge both before release. Hero AI specs live in `hero-ai-contract/docs/specs/`.

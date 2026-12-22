@@ -17,9 +17,7 @@ body:
       description: Determines required design documentation (see DOCUMENTATION.md section 4 in hvtk-lab/.github).
       options:
         - Small feature (issue + acceptance criteria + PR)
-        - Large feature (issue + spec + technical design)
-        - Architectural change (above, plus ADR)
-        - Native game integration (above, plus research and runtime verification)
+        - Large feature (issue + spec + technical design + PRs)
     validations:
       required: true
   - type: textarea
@@ -31,7 +29,7 @@ body:
     id: acceptance
     attributes:
       label: Acceptance criteria
-      description: Observable checks that prove this is done, including runtime verification if native behavior is touched.
+      description: List observable checks. Flag architectural decisions, native integration, cross-repo work and changed requirements where applicable.
     validations:
       required: true
   - type: textarea

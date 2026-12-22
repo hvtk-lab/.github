@@ -10,7 +10,7 @@ body:
       options:
         - hero-ai-contract
         - hero-ai-server
-        - hero-ai-dashboard
+        - tweaks
         - game-bridge
         - game-companion
         - hvtk-lab/.github (org governance / CI)
@@ -46,6 +46,4 @@ body:
     id: regression
     attributes:
       label: Regression test plan
-      description: Automated test that fails before the fix, or the runtime verification steps (game-bridge/docs/native/relationship-verification.md) if it can only be proven in game.
-    validations:
-      required: true
+      description: Optional for reporters. Maintainers can add a regression test or in-game verification steps during triage.
