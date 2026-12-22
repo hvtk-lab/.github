@@ -1,23 +1,29 @@
 # HVTK Lab
 
-Fan-made tools, mods, and engineering experiments for ***Heroes' Vow: Three Kingdoms***.
+Fan-made mods, player guides, and companion tools for ***Heroes' Vow: Three Kingdoms***.
 
 > **Disclaimer**: Independent community project. Not affiliated with, endorsed by, or sponsored by FreeWing. All mods are 100% free and distribute zero copyrighted game assets or binaries.
 
-## Projects
+## Featured Mod — Heroes Have Souls
 
-### Hero AI Suite (Social, Memory & Advisor Mind)
-- [`hero-ai-contract`](https://github.com/hvtk-lab/hero-ai-contract) — Kotlin Multiplatform wire DTOs, golden JSON fixtures, and Hero AI architecture docs.
-- [`hero-ai-server`](https://github.com/hvtk-lab/hero-ai-server) — Local Kotlin (`Ktor` + `Room 3` `@Fts5` + optional Rust `UniFFI`) sidecar running hero social simulation, mind/suggestions, and independent SQLite memory DB.
-- [`hero-ai-dashboard`](https://github.com/hvtk-lab/hero-ai-dashboard) — On-demand Compose Multiplatform (Desktop/Web) UI for inspecting hero memories, hierarchy chain, and suggestions.
+- **[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3855394991)** — Autonomous officer visits, conflicts, battlefield bonds, proposals (confession, marriage, sworn siblings), love rivals, and an in-game Social Journal (**Alt+U** / **F10** in TKManager).
+- **[Player Guide](https://hvtk-lab.github.io/game-companion/)** — Static multilingual guide covering rules, thresholds, screenshots, settings, and technical source links.
+- **Languages:** English · 简体中文 · 繁體中文 · 日本語 · 한국어 · Tiếng Việt
 
-### Game Bridge & Standalone Mods
-- [`game-bridge`](https://github.com/hvtk-lab/game-bridge) — Thin C# BepInEx 6 (IL2CPP / Harmony) plugin forwarding game events and applying commands.
+## Repositories
+
+### Heroes Have Souls
+- [`game-bridge`](https://github.com/hvtk-lab/game-bridge) — Single-entrypoint C# BepInEx 6 (IL2CPP / Harmony) plugin, sidecar host, and thin in-game Social UI (`Alt+U` / `F10`).
+- [`hero-ai-server`](https://github.com/hvtk-lab/hero-ai-server) — Local Kotlin (`Ktor` + `Room 3` `@Fts5`) sidecar running the social simulation engine and campaign-isolated SQLite memory DB.
+- [`hero-ai-contract`](https://github.com/hvtk-lab/hero-ai-contract) — Pure Kotlin Multiplatform wire DTOs, golden JSON fixtures, and architecture docs.
+- [`game-companion`](https://github.com/hvtk-lab/game-companion) — Multilingual static player guide (GitHub Pages), Steam Workshop descriptions/changelogs/image annotations, and Compose Multiplatform companion dashboard.
+
+### Standalone Mods
 - [`tweaks`](https://github.com/hvtk-lab/tweaks) — Standalone pure-JSON balance tweaks (`GameValue`, `Ci_Building`, `HeroTitle`).
 
 ## Organization Governance
 - [Constitution](../CONSTITUTION.md) — Why HVTK Lab exists and non-negotiable boundary rules.
-- [Workflow](../WORKFLOW.md) — GitHub Issues, PR slicing, protected `main`, and verification rules.
+- [Workflow](../WORKFLOW.md) — GitHub Issues, PR slicing, protected `main`, and release rules.
 - [Documentation](../DOCUMENTATION.md) — Document ownership, types, and the lightweight specification workflow.
 - [Contributing](../CONTRIBUTING.md) — Onboarding: from first clone to first PR.
-- [Versioning](../VERSIONING.md) — Version numbers, compatibility, and release policy.
+- [Versioning](../VERSIONING.md) — Semantic version tags and release stages.
