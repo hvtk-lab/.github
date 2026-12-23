@@ -55,6 +55,20 @@ Each type answers exactly one question:
 - Do not require a design document for every bug fix. Scale ceremony to
   the size classes in §4.
 
+### Evidence and audience
+
+Keep cross-repo research about observable behavior, its scope and implications.
+The integration repo owns native identifiers, offsets, binding maps, diagnostic
+procedures and dated investigations. Link to those records from product research.
+Keep code names that change with a game build out of shared specifications.
+
+For a finding, state what was observed, how to reproduce it and where the
+evidence lives. Cite a test, PR, commit or tracked report. Give the game build
+when known, date and relevant scenario. Mark missing evidence and limits.
+Use a commit link for historical evidence and a maintained page for instructions.
+Private chats, agent sessions, temporary branches and untracked files cannot
+serve as references. Keep task lists and rollout progress in the issue.
+
 ## 4. Lightweight Specification Workflow
 
 Use the issue to propose behavior and track tasks. Verify the implementation
@@ -77,3 +91,21 @@ Apply each relevant condition independently of size.
 - **Changed requirements** — update the canonical spec with the implementation
   when both live in the same repo. Otherwise, link a companion spec PR and
   merge both before release. Hero AI specs live in `hero-ai-contract/docs/specs/`.
+
+## 5. Keeping documentation current
+
+The change author checks the affected documents during PR review. Reviewers
+verify the links and evidence alongside the code. If no documented behavior
+changes, the existing PR description is enough.
+
+| Change | Update |
+|---|---|
+| Requirements or visible behavior | Canonical spec per §4. Update the Feature Map and affected player guides for release. |
+| Durable decision changes | Add a superseding ADR and link it from the previous decision. |
+| Implementation or wire semantics change | Owning technical design, examples and affected onboarding links. |
+| Native build or binding changes | Integration binding map and relevant verification cases. Flag findings outside the verified build scope. |
+| New evidence changes a conclusion | Update the finding and cite dated evidence. Retain the scope of the historical run. |
+| Tasks, rollout or verification progress | Linked issue or PR. Record a completed investigation only when it aids future diagnosis. |
+
+When moving a page, update incoming links in the affected repos and verify
+that the destination exists before dropping the old guidance.
