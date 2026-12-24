@@ -60,6 +60,35 @@ jobs:
               }
             }
 
+            // GitHub renders each physical newline in a PR description.
+            let fence = null;
+            let prose = false;
+            let lineNumber = 0;
+            for (const line of body.replace(/<!--[\s\S]*?-->/g, m => m.replace(/[^\n]/g, "")).split(/\r?\n/)) {
+              lineNumber++;
+              const text = line.trimStart();
+              if (fence) {
+                if (fence.test(text)) fence = null;
+                continue;
+              }
+              const opening = text.match(/^(\x60{3,}|~{3,})/);
+              if (opening) {
+                fence = new RegExp("^" + opening[1][0] + "{" + opening[1].length + ",}\\s*$");
+                prose = false;
+                continue;
+              }
+              if (!text || /^(?:#{1,6}\s|>|\||<|!\[|\[[^\]]+\]:|(?:-{3,}|\*{3,}|_{3,})\s*$)/.test(text) || /^(?:    |\t)/.test(line)) {
+                prose = false;
+                continue;
+              }
+              const listItem = /^(?:[-+*]|\d+[.)])\s+/.test(text);
+              if (prose && !listItem) {
+                errors.push("PR body line " + lineNumber + " continues a hard-wrapped paragraph or list item. Join it to the previous line or separate paragraphs with a blank line.");
+                break;
+              }
+              prose = !/(?: {2}|\\|<br\s*\/?>)$/.test(line);
+            }
+
             if (errors.length > 0) {
               for (const err of errors) console.error(`::error::${err}`);
               process.exit(1);

@@ -16,6 +16,7 @@
 - **PR title**: Write a clear, capitalized imperative sentence suitable for GitHub release notes — **no** conventional-commit prefix (`feat:`, `refactor:`, `build:`) and **no** ticket suffix (`(HVTK-XX)`).
 - **PR label (required when `.github/release.yml` is present)**: Apply exactly one release-note category label: `enhancement` (**New**), `change` (**Changed**), `bug` (**Fixed**), or `skip-changelog` (internal maintenance, CI, docs, version pins).
 - Every PR fills **What & Why**, **What Could Break?**, and **Verification** from the org PR template.
+- Write each paragraph or list item on one source line in PR descriptions. Let GitHub wrap to the reader's screen. Separate paragraphs with blank lines. Use Markdown blocks for tables, quotes and code, or an explicit line break when the layout requires one.
 - Agents may commit on feature branches, and push only when explicitly asked. Agents never merge into `main`.
 
 ## 3. Design Records (Short ADRs)
