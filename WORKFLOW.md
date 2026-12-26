@@ -28,5 +28,9 @@
 
 ## 5. Releases
 - See [Versioning](VERSIONING.md) for version numbers, tags and release stages.
-- **Pre-release policy**: For `hero-ai-server` and `hero-ai-contract`, tag `vX.Y.Z` directly as a GitHub **Pre-release** while testing and promote it to Latest Release once verified (no `-betaXX` suffix). Reserve `-betaXX` pre-release tags for `game-bridge` only (when iterating on private `[Beta]` Workshop builds).
-- **Steam Workshop Change Notes**: Use Steam BBCode (`[b]`, `[list]`, `[*]`) with real newlines (never literal `\n` in VDF), keeping player-facing changelogs concise (3–5 highlights) with a link to the full GitHub Release notes.
+- **Trunk-based releases**: Keep `main` releasable and cut release tags directly from reviewed `main` commits (no long-lived `dev` branch; cut `hotfix/*` from a release tag only when patching a shipped version).
+- **Pre-tag PR label cleanup**: Before cutting a release tag, audit merged PRs since the previous stable tag and re-label superseded, reverted, or dev-only PRs within the same unreleased milestone as `skip-changelog` (and fix misclassified `bug` / `enhancement` / `change` labels).
+- **Component vs. player release notes (multi-mod aware)**: Each independently versioned component (`hero-ai-contract`, `hero-ai-server`, and each mod package hosted inside `game-bridge`) publishes its own technical GitHub Release. Player-facing changelogs, Workshop descriptions, screenshots, and known issues are unified **per mod** in `game-companion` (authored in English as SSOT first, then synced across all supported locales).
+- **Pre-release policy**: For `hero-ai-server` and `hero-ai-contract`, tag `vX.Y.Z` directly as a GitHub **Pre-release** while testing and promote it to Latest Release once verified (no `-betaXX` suffix). Reserve `-betaXX` pre-release tags for `game-bridge` mod packages only (when iterating on private `[Beta]` Workshop builds).
+- **Steam Workshop Change Notes**: Use Steam BBCode (`[b]`, `[list]`, `[*]`) with real newlines (never literal `\n` in VDF), keeping player-facing changelogs concise (4–7 highlights) with a link to the full GitHub Release notes.
+- **Executable Runbook**: Follow `game-companion/docs/RELEASE_RUNBOOK.md` for step-by-step release commands, stale-asset checks, and preset prompts.
