@@ -14,9 +14,9 @@ Fan-made mods, player guides, and companion tools for ***Heroes' Vow: Three King
 
 ### Heroes Have Souls
 - [`game-bridge`](https://github.com/hvtk-lab/game-bridge) — Single-entrypoint C# BepInEx 6 (IL2CPP / Harmony) plugin, sidecar host, and thin in-game Social UI (`Alt+U` / `F10`).
-- [`hero-ai-server`](https://github.com/hvtk-lab/hero-ai-server) — Local Kotlin (`Ktor` + `Room 3` `@Fts5`) sidecar running the social simulation engine and campaign-isolated SQLite memory DB.
+- [`hero-ai-server`](https://github.com/hvtk-lab/hero-ai-server) — Local Kotlin (`Ktor` + `Room 3` `@Fts5`) sidecar running the social simulation engine and SQLite memory DB.
 - [`hero-ai-contract`](https://github.com/hvtk-lab/hero-ai-contract) — Pure Kotlin Multiplatform wire DTOs, golden JSON fixtures, and architecture docs.
-- [`game-companion`](https://github.com/hvtk-lab/game-companion) — Multilingual static player guide (GitHub Pages), Steam Workshop descriptions/changelogs/image annotations, and Compose Multiplatform companion dashboard.
+- [`game-companion`](https://github.com/hvtk-lab/game-companion) — Multilingual static player guide (GitHub Pages), Steam Workshop descriptions/changelogs/raw screenshots/cover art, and Compose Multiplatform companion dashboard.
 
 ### Standalone Mods
 - [`tweaks`](https://github.com/hvtk-lab/tweaks) — Standalone pure-JSON balance tweaks (`GameValue`, `Ci_Building`, `HeroTitle`).
