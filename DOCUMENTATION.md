@@ -55,6 +55,10 @@ Before retiring a page, move unique content to its owner, update inbound links a
 
 Prefer an existing section. A proposal for a new page must identify the recurring question, why current pages cannot answer it, who maintains it, the update trigger and its incoming index link. A phase alone does not justify a new page. Preserve distinct evidence when merging pages and update references before retiring paths.
 
+## Shared Hero AI store
+
+The contract owns the [hero-ai store](https://github.com/hvtk-lab/hero-ai-contract/blob/main/openspec/README.md#connect-the-shared-store). Follow that guide to register the checkout once per machine. Bridge, server and companion each track only `store: hero-ai` in `openspec/config.yaml`. Keep this file to one line. The checker rejects local catalogs and duplicate feature maps in consumers. The contract retains its feature map and strict validation.
+
 ## Documentation checks
 
 - Every Markdown file under `docs/architecture/` includes a valid Mermaid diagram showing a relationship, boundary or sequence that helps answer the page's main question. Reviewers check its usefulness.
