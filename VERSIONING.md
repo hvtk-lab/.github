@@ -10,5 +10,11 @@ Omit the `v` prefix in player-facing headings, changelogs, and UI (`1.4.0`, not 
 
 ## Release stages
 
-- **Default (trunk-based):** Cut `vMAJOR.MINOR.PATCH` directly from a reviewed `main` commit. Mark the GitHub Release as a **Pre-release** while verifying, then promote it to **Latest** once verified.
-- **Optional pre-release suffixes (`-betaNN`, `-rcNN`):** Reserved for private mod-package test builds (e.g., `game-bridge` Workshop betas) when iterating before a stable release. Count from `01` to `99` per target version.
+The [contract](https://github.com/hvtk-lab/hero-ai-contract/blob/main/.github/workflows/publish.yml), [server](https://github.com/hvtk-lab/hero-ai-server/blob/main/.github/workflows/publish.yml) and [Workshop](https://github.com/hvtk-lab/game-bridge/blob/main/.github/workflows/workshop-release.yml) workflows check that a tag points into `main` history. Optional `-alphaNN`, `-betaNN` and `-rcNN` suffixes use 01–99 and mark prereleases. Package versions omit the tag prefix.
+
+| Output | On a valid tag after checks |
+|---|---|
+| Contract and server | Publish a GitHub Release automatically. Unsuffixed tags publish stable releases. |
+| Workshop package | Stage a draft, retaining the prerelease flag for suffixed tags. Verify the package before manual publication and Steam upload. |
+
+Follow the [release runbook](https://github.com/hvtk-lab/game-companion/blob/main/docs/RELEASE_RUNBOOK.md) for dependency order and checks.
