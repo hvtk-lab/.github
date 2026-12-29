@@ -1,37 +1,8 @@
 # Contributing to HVTK Lab
 
-Welcome. This file gets you from clone to first PR. Rules that already
-have a canonical home are linked, not repeated.
+Start with the [purpose and boundaries](CONSTITUTION.md). For changes in this repository, see the [governance checks](AGENTS.md). Find the project in the [repository list](profile/README.md#repositories), then read its README and `AGENTS.md` for local setup, checks and module boundaries.
 
-## 1. Read First (in order)
-
-1. [Constitution](./CONSTITUTION.md) — why the project exists and the
-   boundary rules every change must respect.
-2. [Workflow](./WORKFLOW.md) — issues, branch naming, PR rules, labels,
-   releases.
-3. [Documentation](./DOCUMENTATION.md) — where documents live and how
-   specs evolve.
-4. The target repo's `AGENTS.md` — stack, build/test commands, and module
-   boundaries for that repo. This is the canonical source for build
-   commands; do not copy them elsewhere.
-
-## 2. Repositories
-
-| Repo | Role |
-|---|---|
-| `.github` (this repo) | Organization governance, PR template, shared `pr-lint` workflow |
-| `hero-ai-contract` | Wire DTOs, golden JSON fixtures, cross-repo design docs, cross-repo issues |
-| `hero-ai-server` | Local sidecar: social simulation, memory DB, optional LLM |
-| `tweaks` | JSON balance changes for game values, buildings and titles |
-| `game-bridge` | Thin BepInEx plugin: read game state, forward events, apply commands |
-| `game-companion` | Player guide (all locales) and player-facing application |
-
-## 3. Making a Change
-
-1. Follow [Workflow](./WORKFLOW.md) for issue placement, branches, commits
-   and PR requirements. Use the bug or feature form when applicable.
-2. Check [Documentation §4](./DOCUMENTATION.md#4-lightweight-specification-workflow)
-   for the design and verification requirements that apply to the change.
-3. Implement one reviewable slice and run the target repo’s tests.
-4. Open a PR using the org template. Include verification evidence, pending
-   checks and links to related implementation or spec PRs.
+1. Describe the player or developer outcome in the owning issue. Use [Workflow](WORKFLOW.md) for issue placement, branches and review.
+2. Use [Documentation ownership](DOCUMENTATION.md#pick-the-smallest-workflow) to decide which documents change. Shared Hero AI work starts in the [contract OpenSpec guide](https://github.com/hvtk-lab/hero-ai-contract/blob/main/openspec/README.md), even if the code changes elsewhere.
+3. Implement one reviewable slice. Run the relevant checks. Report any unverified behavior and evidence limits.
+4. Use the [PR template](PULL_REQUEST_TEMPLATE.md) and link related changes. Follow [Versioning](VERSIONING.md) when preparing releases.

@@ -13,18 +13,19 @@ body:
   - type: dropdown
     id: size
     attributes:
-      label: Size class
-      description: Determines required design documentation (see DOCUMENTATION.md section 4 in hvtk-lab/.github).
+      label: Scope
+      description: See Documentation ownership in hvtk-lab/.github. Maintainers can classify this during triage.
       options:
-        - Small feature (issue + acceptance criteria + PR)
-        - Large feature (issue + spec + technical design + PRs)
+        - Local behavior with no shared change
+        - Shared Hero AI requirement or design (OpenSpec)
+        - Unsure
     validations:
       required: true
   - type: textarea
     id: solution
     attributes:
       label: Proposed solution
-      description: Behavior first, implementation second. Split cross-repo work into per-repo PRs.
+      description: Describe the outcome first. Link any existing OpenSpec change and affected repositories. Keep its task list in the change.
   - type: textarea
     id: acceptance
     attributes:

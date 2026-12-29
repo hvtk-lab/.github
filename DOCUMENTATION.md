@@ -1,111 +1,44 @@
-# HVTK Lab — Documentation Conventions
+# Documentation ownership
 
-*Who owns which document, what question each type answers, and how specs
-evolve. Process rules (branches, PRs, releases) stay in [WORKFLOW.md](./WORKFLOW.md);
-this file owns documentation structure and writing conventions only.*
+Start with the question that changed. Follow the corresponding row, update that source once and link to it from other audiences. A change can touch several rows. A new page needs a question that no existing page answers and an incoming link.
 
-## 1. Ownership Map
+## Where to write
 
-| Question | Lives in |
-|---|---|
-| Why does HVTK Lab exist; what are the non-negotiable boundaries? | [`CONSTITUTION.md`](./CONSTITUTION.md) (this repo) |
-| How do issues, branches, PRs and releases work? | [`WORKFLOW.md`](./WORKFLOW.md) (this repo) |
-| Versioning and compatibility policy? | [`VERSIONING.md`](./VERSIONING.md) (this repo) |
-| How is documentation organized and written? | [`DOCUMENTATION.md`](./DOCUMENTATION.md) (this repo) |
-| How do I play and configure the mods? | Player guide in `game-companion` |
-| What must an agent know before editing a repo? | `<repo>/AGENTS.md` |
-| How is the Hero AI system structured end-to-end? | `hero-ai-contract/docs/architecture/` |
-| What must the system do (canonical behavior)? | `hero-ai-contract/docs/specs/` (created when a spec is first needed) |
-| What did we discover about the native game? | `hero-ai-contract/docs/research/` for cross-repo findings; `<repo>/docs/` near the implementation for repo-specific runtime material |
-| Why was one technical decision made? | `hero-ai-contract/docs/engineering/adr/` (rule in WORKFLOW §3) |
-| How is a subsystem implemented? | `hero-ai-contract/docs/engineering/technical-designs/` |
-| What are we building now / next? | GitHub Issues (cross-repo in `hero-ai-contract`) |
-
-One canonical source per fact. Other documents link to it instead of
-copying it; summaries are allowed only when they add context, not rules.
-
-## 2. Document Types
-
-Each type answers exactly one question:
-
-| Type | Question | Typical home |
+| Question | Owner | Update when |
 |---|---|---|
-| Vision | Why build this? Where is it going? | `hero-ai-contract/docs/vision/` |
-| Architecture | How is the system organized? | `hero-ai-contract/docs/architecture/` |
-| Spec | How must the system behave? | `hero-ai-contract/docs/specs/` |
-| Research | What did we discover? What is still unknown? | `hero-ai-contract/docs/research/native-social/` |
-| ADR | Why was this solution chosen? | `docs/engineering/adr/` (≤ 40 lines, WORKFLOW §3) |
-| Technical Design | How will this be implemented? | `docs/engineering/technical-designs/` |
-| Issue | What needs to be done, and how will we know it is done? | GitHub Issues |
-| PR | What changed, what could break, how was it verified? | PR description (org template) |
+| What do we value and protect? | [Constitution](CONSTITUTION.md) | A shared principle or boundary changes |
+| How do we contribute or release? | [Workflow](WORKFLOW.md) and [Versioning](VERSIONING.md) | Review rules or publication mechanics change |
+| How do I use, build and verify this component? | Its README for orientation and `AGENTS.md` for local commands and constraints | Entrypoint, dependency, check or invariant changes |
+| Why would players care? | [Product vision](https://github.com/hvtk-lab/hero-ai-contract/blob/main/docs/vision/README.md) | The intended experience changes |
+| How do responsibilities and concepts fit? | [Suite architecture](https://github.com/hvtk-lab/hero-ai-contract/blob/main/docs/README.md) | Ownership, interactions or boundaries change |
+| What behavior must hold? | `hero-ai-contract/openspec/specs/<capability>/spec.md` | A reviewed delta is synchronized. State whether it covers design or runtime. |
+| Why choose this approach? | Change `design.md` for tradeoffs, short ADR for a lasting architectural decision | The decision changes. Link superseding ADRs both ways. |
+| How does this work in code? | Implementation and tests, with a maintained technical design for complex mappings or migrations | The implementation or wire shape changes |
+| What supports the claim? | Build-specific evidence and procedures in the integration repo, shared interpretation in contract research | A finding changes or a new build alters its scope |
+| What shipped? | Component release and tagged source, [feature map](https://github.com/hvtk-lab/hero-ai-contract/blob/main/docs/architecture/feature-map.md) for the documented release, companion for player material | A release changes behavior. Keep older walkthroughs explicitly versioned. |
 
-## 3. Writing Conventions
+## Pick the smallest workflow
 
-- **English** for engineering and governance docs. Player guides and other
-  localized content use their target language.
-- Specs prefer Given/When/Then scenarios and edge cases over prose.
-- Research separates **Confirmed**, **Inferred**, and **Unknown**, and
-  records the evidence source (game build, save, log, dump, PR) for
-  confirmed claims. Verdicts superseded by later evidence are corrected
-  in place, not preserved as parallel truths.
-- Architecture pages use Mermaid for data flow and state machines.
-- Never create placeholder documents. A document is created when it has
-  real content; the target structure can list future homes without
-  creating empty files.
-- Do not require a design document for every bug fix. Scale ceremony to
-  the size classes in §4.
+- **Correction or measurement.** Fix a typo, broken link or evidence within an existing plan in the owning document. For a regression, link the issue and add a reproducer or test. Keep the current requirement if the expected behavior is unchanged.
+- **Local work.** A local feature with no shared requirement can use issue acceptance checks, local docs and PR verification. Other products keep their own requirements with their owner.
+- **Hero AI shared change.** A new or changed shared capability, behavior or design decision uses one named change in `hero-ai-contract/openspec/`. A cross-repo documentation migration can use the same workflow. Follow the [OpenSpec guide](https://github.com/hvtk-lab/hero-ai-contract/blob/main/openspec/README.md). Keep the issue for the need, priority and review links. Track execution and the next session in the change.
+- **Durable decision.** Follow [Workflow §3](WORKFLOW.md#3-design-records-short-adrs). Keep a separate technical design only when future maintainers will need implementation detail after the change closes.
 
-### Evidence and audience
+## Review the difference
 
-Keep cross-repo research about observable behavior, its scope and implications.
-The integration repo owns native identifiers, offsets, binding maps, diagnostic
-procedures and dated investigations. Link to those records from product research.
-Keep code names that change with a game build out of shared specifications.
+Before editing, list the expected destinations and why each changes. At review, compare the actual paths with that list across repositories. Explain any expansion. For shared changes link the issue, proposal or archive, affected capability and companion PRs. Coordinate merges before release. A published spec establishes expectations. Verify delivery separately against code, tests and the tagged package.
 
-For a finding, state what was observed, how to reproduce it and where the
-evidence lives. Cite a test, PR, commit or tracked report. Give the game build
-when known, date and relevant scenario. Mark missing evidence and limits.
-Use a commit link for historical evidence and a maintained page for instructions.
-Private chats, agent sessions, temporary branches and untracked files cannot
-serve as references. Keep task lists and rollout progress in the issue.
+| Example | Update | Leave alone |
+|---|---|---|
+| A bridge warning gains a diagnostic | Bridge troubleshooting and its check | Product vision and behavior specs |
+| A native observation acquires a new meaning on the wire | Change delta, contract, fixtures, affected readers, design and tests | Unrelated mechanics |
+| An agency principle changes how heroes can respond | Vision if intent changes, agency delta, relevant diagrams | Release claims until shipped |
+| A release changes a player setting | Tagged feature coverage, affected release and player material | Prior release walkthroughs |
 
-## 4. Lightweight Specification Workflow
+## Evidence and writing
 
-Use the issue to propose behavior and track tasks. Verify the implementation
-against the acceptance criteria before release.
+Write engineering guidance in English and player content in the target language. Use concrete scenarios for requirements and diagrams for useful flows. Link maintained instructions to stable paths and historical evidence to tags or commits. Keep same-repository links relative. Use repository-qualified links across repos and indicate local paths for unpublished changes.
 
-| Work size | Required |
-|---|---|
-| Tiny chore | PR only (WORKFLOW §1) |
-| Bug fix | Issue + regression verification + PR |
-| Small feature | Issue with acceptance criteria + PR |
-| Large feature | Issue + Spec + Technical Design + PRs |
+Distinguish **confirmed**, **inferred** and **unknown**. Give the build, date, scenario, reproduction and evidence limits where available. Keep native identifiers, offsets and tooling with the integration. Retest native changes in game, including reload for persistent effects. Link curated findings or tests. Keep private conversations, untracked dumps and raw game files out of published evidence.
 
-Apply each relevant condition independently of size.
-
-- **Durable architectural decision** — record a short ADR per WORKFLOW §3.
-- **Native game integration** — document research evidence and verify in
-  game. Record the build, save context, expected outcome and actual behavior
-  before and after the change. For persistent changes, check save and reload.
-- **Cross-repo work** — link all related PRs to the same issue.
-- **Changed requirements** — update the canonical spec with the implementation
-  when both live in the same repo. Otherwise, link a companion spec PR and
-  merge both before release. Hero AI specs live in `hero-ai-contract/docs/specs/`.
-
-## 5. Keeping documentation current
-
-The change author checks the affected documents during PR review. Reviewers
-verify the links and evidence alongside the code. If no documented behavior
-changes, the existing PR description is enough.
-
-| Change | Update |
-|---|---|
-| Requirements or visible behavior | Canonical spec per §4. Update the Feature Map and affected player guides for release. |
-| Durable decision changes | Add a superseding ADR and link it from the previous decision. |
-| Implementation or wire semantics change | Owning technical design, examples and affected onboarding links. |
-| Native build or binding changes | Integration binding map and relevant verification cases. Flag findings outside the verified build scope. |
-| New evidence changes a conclusion | Update the finding and cite dated evidence. Retain the scope of the historical run. |
-| Tasks, rollout or verification progress | Linked issue or PR. Record a completed investigation only when it aids future diagnosis. |
-
-When moving a page, update incoming links in the affected repos and verify
-that the destination exists before dropping the old guidance.
+Before retiring a page, move unique content to its owner, update inbound links and check the destination. Leave generated files, executable workflows, licenses and historical change records under their own maintenance rules.

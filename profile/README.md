@@ -15,7 +15,7 @@ Fan-made mods, player guides, and companion tools for ***Heroes' Vow: Three King
 ### Heroes Have Souls
 - [`game-bridge`](https://github.com/hvtk-lab/game-bridge) — Single-entrypoint C# BepInEx 6 (IL2CPP / Harmony) plugin, sidecar host, and thin in-game Social UI (`Alt+U` / `F10`).
 - [`hero-ai-server`](https://github.com/hvtk-lab/hero-ai-server) — Local Kotlin (`Ktor` + `Room 3` `@Fts5`) sidecar running the social simulation engine and SQLite memory DB.
-- [`hero-ai-contract`](https://github.com/hvtk-lab/hero-ai-contract) — Pure Kotlin Multiplatform wire DTOs, golden JSON fixtures, and architecture docs.
+- [`hero-ai-contract`](https://github.com/hvtk-lab/hero-ai-contract) — Pure Kotlin Multiplatform wire DTOs, golden JSON fixtures, and the shared [OpenSpec workflow](https://github.com/hvtk-lab/hero-ai-contract/blob/main/openspec/README.md).
 - [`game-companion`](https://github.com/hvtk-lab/game-companion) — Multilingual static player guide (GitHub Pages), Steam Workshop descriptions/changelogs/raw screenshots/cover art, and Compose Multiplatform companion dashboard.
 
 ### Standalone Mods
@@ -24,6 +24,6 @@ Fan-made mods, player guides, and companion tools for ***Heroes' Vow: Three King
 ## Organization Governance
 - [Constitution](../CONSTITUTION.md) — Why HVTK Lab exists and non-negotiable boundary rules.
 - [Workflow](../WORKFLOW.md) — GitHub Issues, PR slicing, protected `main`, and release rules.
-- [Documentation](../DOCUMENTATION.md) — Document ownership, types, and the lightweight specification workflow.
+- [Documentation](../DOCUMENTATION.md) — Where to write and when to use OpenSpec.
 - [Contributing](../CONTRIBUTING.md) — Onboarding: from first clone to first PR.
 - [Versioning](../VERSIONING.md) — Semantic version tags and release stages.
