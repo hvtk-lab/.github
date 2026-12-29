@@ -1,0 +1,38 @@
+name: Documentation
+
+on:
+  pull_request:
+  workflow_call:
+    inputs:
+      policy_revision:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: hvtk-lab/.github
+          ref: ${{ inputs.policy_revision || github.sha }}
+          path: policy
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install checker
+        working-directory: policy/scripts/docs-lint
+        run: |
+          npm install -g pnpm@11.25.0
+          pnpm install --frozen-lockfile --ignore-scripts
+      - name: Check documentation
+        run: node policy/scripts/docs-lint/check.mjs source

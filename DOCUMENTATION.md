@@ -15,7 +15,7 @@ Start with the question that changed. Follow the corresponding row, update that 
 | Why choose this approach? | Change `design.md` for tradeoffs, short ADR for a lasting architectural decision | The decision changes. Link superseding ADRs both ways. |
 | How does this work in code? | Implementation and tests, with a maintained technical design for complex mappings or migrations | The implementation or wire shape changes |
 | What supports the claim? | Build-specific evidence and procedures in the integration repo, shared interpretation in contract research | A finding changes or a new build alters its scope |
-| What shipped? | Component release and tagged source, [feature map](https://github.com/hvtk-lab/hero-ai-contract/blob/main/docs/architecture/feature-map.md) for the documented release, companion for player material | A release changes behavior. Keep older walkthroughs explicitly versioned. |
+| What shipped? | Component release and tagged source, [feature map](https://github.com/hvtk-lab/hero-ai-contract/blob/main/openspec/feature-map.md) for the documented release, companion for player material | A release changes behavior. Keep older walkthroughs explicitly versioned. |
 
 ## Pick the smallest workflow
 
@@ -50,3 +50,16 @@ Write engineering guidance in English and player content in the target language.
 Distinguish **confirmed**, **inferred** and **unknown**. Give the build, date, scenario, reproduction and evidence limits where available. Keep native identifiers, offsets and tooling with the integration. Retest native changes in game, including reload for persistent effects. Link curated findings or tests. Keep private conversations, untracked dumps and raw game files out of published evidence.
 
 Before retiring a page, move unique content to its owner, update inbound links and check the destination. Leave generated files, executable workflows, licenses and historical change records under their own maintenance rules.
+
+## Before creating a permanent page
+
+Prefer an existing section. A proposal for a new page must identify the recurring question, why current pages cannot answer it, who maintains it, the update trigger and its incoming index link. A phase alone does not justify a new page. Preserve distinct evidence when merging pages and update references before retiring paths.
+
+## Documentation checks
+
+- Every Markdown file under `docs/architecture/` includes a valid Mermaid diagram showing a relationship, boundary or sequence that helps answer the page's main question. Reviewers check its usefulness.
+- Each report in `docs/research/` follows the [research template](templates/research.md) with the seven populated sections in order. Use `README.md` for indexes and reference catalogs. Keep short-lived comparisons with their OpenSpec change. Publish reusable interpretations in research and leave build diagnostics with the integration owner.
+- The contract's `openspec/feature-map.md` indexes simulation capabilities. Each row links a current spec, states its delivery scope and cites a tagged implementation and test for shipped behavior. A design entry can reference the design alone. Update this index when guarantees or package contents change. Historical walkthroughs retain their release scope.
+- The [shared check](.github/workflows/docs-lint.yml) checks maintained root, docs and OpenSpec Markdown, including local links and anchors. Archived changes retain their original context. Review evidence quality, duplication and release claims manually. The contract caller also runs strict OpenSpec validation.
+
+Run the checker locally with Node 24, pnpm and Chrome. From this repository run `pnpm --dir scripts/docs-lint install --frozen-lockfile --ignore-scripts` and `node scripts/docs-lint/check.mjs ../hero-ai-contract`. Run `openspec validate --all --strict` in the contract checkout.
