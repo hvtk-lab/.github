@@ -87,8 +87,17 @@ for (const file of files(root)) {
     if (url != null) checkLink(file,url)
   }
 }
-if (existsSync(join(root,'openspec/config.yaml')) && !existsSync(join(root,'openspec/feature-map.md')))
+const config = join(root,'openspec/config.yaml')
+const featureMap = join(root,'openspec/feature-map.md')
+const catalog = ['openspec/specs','openspec/changes','.openspec-store/store.yaml']
+  .some(path=>existsSync(join(root,path)))
+// Only the suite's single-line consumer declaration qualifies for the exemption.
+if (existsSync(config) && readFileSync(config,'utf8').trim() === 'store: hero-ai') {
+  if (catalog || existsSync(featureMap)) fail(config,'Keep shared specs, changes and the feature map in hero-ai-contract')
+} else if ((catalog || existsSync(config)) && !existsSync(featureMap)) {
   fail(root,'Missing OpenSpec feature map')
+}
+
 if (diagrams.length) {
   const browser = await chromium.launch({channel:'chrome'})
   try {
