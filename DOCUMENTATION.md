@@ -24,6 +24,14 @@ Start with the question that changed. Follow the corresponding row, update that 
 - **Hero AI shared change.** A new or changed shared capability, behavior or design decision uses one named change in `hero-ai-contract/openspec/`. A cross-repo documentation migration can use the same workflow. Follow the [OpenSpec guide](https://github.com/hvtk-lab/hero-ai-contract/blob/main/openspec/README.md). Keep the issue for the need, priority and review links. Track execution and the next session in the change.
 - **Durable decision.** Follow [Workflow §3](WORKFLOW.md#3-design-records-short-adrs). Keep a separate technical design only when future maintainers will need implementation detail after the change closes.
 
+## When an engineering reference earns its place
+
+Shared Hero AI requirements and acceptance scenarios live in OpenSpec. Propose changes in the active delta and link the accepted spec from engineering documents. Keep tradeoffs and rollout steps for the current change in its `design.md`.
+
+- Record a lasting architectural choice in an ADR when a future team might reconsider the alternatives. Explain the constraint, rejected options and consequences.
+- Keep a technical design only when maintainers need help tracing an implemented mechanism across code, tests or repositories. Document mappings, failure modes, version limits and verification entry points.
+- Update an existing reference first. Link to the owner of a rule, command or observation. Archiving a change never automatically creates an ADR or technical design.
+
 ## Review the difference
 
 Before editing, list the expected destinations and why each changes. At review, compare the actual paths with that list across repositories. Explain any expansion. For shared changes link the issue, proposal or archive, affected capability and companion PRs. Coordinate merges before release. A published spec establishes expectations. Verify delivery separately against code, tests and the tagged package.
