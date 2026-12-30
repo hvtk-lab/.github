@@ -10,3 +10,4 @@
 ## Verification
 <!-- For shared changes, link the OpenSpec change or archive, capability and companion PRs. Explain differences from the planned paths. -->
 <!-- List the checks you ran and what you observed. Mention any relevant check still pending. -->
+<!-- For design changes, name one case checked across sources, its expected outcome, what you reconciled or retired and any open decision. -->

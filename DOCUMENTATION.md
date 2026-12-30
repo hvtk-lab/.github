@@ -34,7 +34,13 @@ Shared Hero AI requirements and acceptance scenarios live in OpenSpec. Propose c
 
 ## Review the difference
 
-Before editing, list the expected destinations and why each changes. At review, compare the actual paths with that list across repositories. Explain any expansion. For shared changes link the issue, proposal or archive, affected capability and companion PRs. Coordinate merges before release. A published spec establishes expectations. Verify delivery separately against code, tests and the tagged package.
+Before editing, list the expected destinations and why each changes. For a design change, review its impact and meaning as described below. Use the existing proposal, issue or PR for the review. A small correction can stay in the [smallest applicable workflow](#pick-the-smallest-workflow).
+
+### Before editing a design
+
+1. Identify the question, its [owner](#where-to-write), the accepted decisions that constrain it and any choices still open. Flag a proposed reversal for an explicit decision before changing the baseline.
+2. Search for the old and new terms, incoming links and examples. Follow the affected references across repositories, including diagrams, requirements and release descriptions. Identify which sources need an edit, a link, consolidation or retirement. Note any apparent conflict that depends on version or scope.
+3. Keep one authoritative explanation per question. Preserve useful examples for other audiences and link back to the owner. Move unique evidence before retiring a page and check all incoming references, including anchors.
 
 | Example | Update | Leave alone |
 |---|---|---|
@@ -43,17 +49,25 @@ Before editing, list the expected destinations and why each changes. At review, 
 | An agency principle changes how heroes can respond | Vision if intent changes, agency delta, relevant diagrams | Release claims until shipped |
 | A release changes a player setting | Tagged feature coverage, affected release and player material | Prior release walkthroughs |
 
+### Before closing a design change
+
+Trace a concrete case through the affected sources. Choose a boundary where two answers could diverge. For example, when someone accepts an offer but execution fails, what can the system report? Compare the explanation, diagram and acceptance scenario. Resolve conflicting claims or identify the open decision and leave the affected work pending. Preserve historical findings and versioned behavior even when the future design differs.
+
+Compare the actual paths with the planned scope and explain any expansion. In verification, name the case, the answer, the sources reconciled or retired and anything deferred. Report [structural checks](#documentation-checks) separately. They can catch a broken link while missing a contradiction.
+
+For shared changes link the issue, proposal or archive, affected capability and companion PRs. Coordinate merges before release. A published spec establishes expectations. Verify delivery separately against code, tests and the tagged package.
+
 ## Evidence and writing
 
 Write engineering guidance in English and player content in the target language. Use concrete scenarios for requirements and diagrams for useful flows. Link maintained instructions to stable paths and historical evidence to tags or commits. Keep same-repository links relative. Use repository-qualified links across repos and indicate local paths for unpublished changes.
 
 Distinguish **confirmed**, **inferred** and **unknown**. Give the build, date, scenario, reproduction and evidence limits where available. Keep native identifiers, offsets and tooling with the integration. Retest native changes in game, including reload for persistent effects. Link curated findings or tests. Keep private conversations, untracked dumps and raw game files out of published evidence.
 
-Before retiring a page, move unique content to its owner, update inbound links and check the destination. Leave generated files, executable workflows, licenses and historical change records under their own maintenance rules.
+Leave generated files, executable workflows, licenses and historical change records under their own maintenance rules.
 
 ## Before creating a permanent page
 
-Prefer an existing section. A proposal for a new page must identify the recurring question, why current pages cannot answer it, who maintains it, the update trigger and its incoming index link. A phase alone does not justify a new page. Preserve distinct evidence when merging pages and update references before retiring paths.
+Prefer an existing section. A proposal for a new page must identify the recurring question, why current pages cannot answer it, who maintains it, the update trigger and its incoming index link. A phase alone does not justify a new page. Follow the [impact review](#before-editing-a-design) when merging or retiring pages.
 
 ## Shared Hero AI store
 
