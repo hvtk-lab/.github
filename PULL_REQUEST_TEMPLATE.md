@@ -5,9 +5,9 @@
 <!-- Summarize the change and explain the main implementation decision. -->
 
 ## What Could Break?
-<!-- Identify one realistic regression and where it would show up. -->
+<!-- Describe the most consequential realistic regression and where someone would notice it. -->
 
 ## Verification
 <!-- For shared changes, link the OpenSpec change or archive, capability and companion PRs. Explain differences from the planned paths. -->
-<!-- List the checks you ran and what you observed. Mention any relevant check still pending. -->
+<!-- Link the risk above to a test or observation. Say what passed, failed or remains unverified. Link existing evidence rather than copying it. -->
 <!-- For design changes, name one case checked across sources, its expected outcome, what you reconciled or retired and any open decision. -->
